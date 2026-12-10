@@ -112,6 +112,9 @@ h1, h2, h3, h4 {
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); }
 
+/* Títulos sin huérfanos de una palabra (tipografía, skill awwwards) */
+h1, h2, h3 { text-wrap: balance; }
+
 p  { margin: 0 0 1em; }
 
 .container {
@@ -123,8 +126,9 @@ p  { margin: 0 0 1em; }
   padding-block: var(--section-pad);
 }
 
-.section--alt  { background: var(--bg-section-alt); }
-.section--dark { background: var(--bg-dark); color: var(--text-on-dark); }
+/* Ritmo variado (skill awwwards): las secciones no tienen el mismo espaciado */
+.section--alt  { background: var(--bg-section-alt); padding-block: calc(var(--section-pad) * 0.8); }
+.section--dark { background: var(--bg-dark); color: var(--text-on-dark); padding-block: calc(var(--section-pad) * 1.15); }
 
 .section__head {
   text-align: center;
