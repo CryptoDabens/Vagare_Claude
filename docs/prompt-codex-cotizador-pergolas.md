@@ -22,6 +22,9 @@ de pérgolas metálicas en México** que:
    - **Para el instalador:** BOM, plano acotado, render, lista/diagrama de cortes, hoja de
      instrucciones para el taller y la obra.
 
+**Mercado inicial:** instaladores de **Mazatlán, Sinaloa** (zona costera, de huracanes y con
+ambiente salino). El sistema debe ser configurable para otras ciudades.
+
 Idioma de la interfaz y documentos: **español (México)**. Moneda: **MXN**, con IVA 16 % ⚙️
 desglosado. Unidades: sistema métrico (mostrar pulgadas en nombres de perfiles, p. ej.
 `PTR 4"x4" cal. 14`).
@@ -71,11 +74,34 @@ y detente con un resumen de lo hecho y lo pendiente.
 Capas de cubierta (de arriba hacia abajo):
 1. **Lámina R-101 Pintro** (cal. 26 ⚙️) con traslape lateral de 1 cresta, sellador en
    traslapes y pijas autotaladrantes con arandela de neopreno.
-2. **Travesaños/correas** (ZR 3"x1½" ⚙️ o Monten) que reciben la lámina.
+2. **Travesaños/correas** (ZR300 3"x1½" ⚙️ o Monten) que reciben la lámina.
 3. **Largueros/vigas secundarias** de PTR.
 4. **Lambrín PVC exterior imitación madera** por la cara inferior (plafón), fijado con pijas a
    la estructura (directo a correas o a bastidor de canal/omega ⚙️).
 5. Opcional: canalón/bajante pluvial, tapajuntas (flashing) contra la fachada, remates.
+
+**Rango típico de diseño (Mazatlán):** largo hasta **9–10 m**, vuelo 3–4.5 m, altura
+**~3.0 m**. Como las barras comerciales miden **6.10 m**, cualquier pieza mayor requiere
+**empalme**: el motor debe ubicar el empalme sobre un apoyo o cerca del punto de inflexión
+(≈ L/4–L/5 del apoyo ⚙️), con soldadura de penetración y placa/camisa de refuerzo ⚙️, y
+contarlo en cortes, soldadura y mano de obra.
+
+**Configuración estructural típica del mercado local** (sale de 4 cotizaciones reales de
+instaladores para una pérgola de ≈ 9.20 × 3.7–4.1 m; úsala como **preset "Estándar Mazatlán"**):
+| Elemento | Perfil observado |
+|---|---|
+| Marco perimetral / viga frontal | PTR 6"x2" cal. 14 (claros cortos) o **PTR 6"x4" cal. 11** (claros largos, 9 m con pocos postes) |
+| Largueros / travesaños | **ZR300 / R300 3"x1½" cal. 18 galvanizado**; alternativa PR400 4"x1½" cal. 18 o PTR 4"x1½" cal. 14 |
+| Postes | PTR 4"x4" cal. 14 |
+| Apoyos en fachada/postes | Placas en escuadra (L) de ¼" con anclaje epóxico |
+| Cubierta | Lámina R-101 cal. 26 galvanizada o Pintro blanca (a veces pintada en obra) |
+| Plafón | Panel PVC liso tipo madera **o** lambrín PVC para interior tipo madera (opciones con precio distinto) |
+| Acabado | Fondo anticorrosivo (p. ej. Noxid) + esmalte negro o café chocolate |
+| Extras frecuentes | Canaleta plástica o de lámina con bajante, preparación eléctrica, luminarias, abanicos |
+
+> Advertencia: los perfiles cal. 18 del mercado se usan "por costumbre". El motor **no** debe
+> aceptarlos por precedente: debe revisarlos con las cargas de viento de la sección 4 y
+> proponer otro perfil o menor separación cuando no cumplan.
 
 Entradas geométricas mínimas: largo a lo largo de la fachada (L), vuelo/proyección (P),
 altura en fachada (H1), altura libre al frente (H2) o pendiente %, número y posición de postes,
@@ -109,6 +135,14 @@ tabique, estructura metálica existente, madera) y obstáculos (ventanas, bajant
 - Viento: **Manual de Diseño de Obras Civiles CFE — Diseño por Viento (2020)**; velocidad
   regional por ciudad/estado (tabla editable precargada), categoría de terreno, factor de
   topografía. Considerar **succión (levantamiento)** en cubiertas aisladas/adosadas.
+  **Mazatlán es zona de huracanes:** precarga su velocidad regional desde la tabla CFE
+  (periodo de retorno ⚙️ 50 años, dato a verificar por el ingeniero). En esta zona el diseño
+  casi siempre lo gobierna el **levantamiento**: anclas, placas L, pijas de lámina y
+  conexiones larguero–viga.
+- **Corrosión marina (ambiente C4–C5):** por defecto recomendar perfiles galvanizados donde
+  existan, primario anticorrosivo de alto desempeño (epóxico o alquidálico anticorrosivo ⚙️)
+  + 2 manos de esmalte, tornillería y pijas galvanizadas o de inoxidable, y sello en los
+  extremos abiertos de los PTR. Mostrar el plan de mantenimiento en el PDF del cliente.
 - Acero: **AISC 360 (LRFD)** / NTC Estructuras de Acero. PTR **ASTM A500 Gr. B**
   (Fy = 3,235 kg/cm² ≈ 46 ksi ⚙️ para rectangular; 3,515 kg/cm² si el proveedor certifica
   50 ksi); placas y ángulos **ASTM A36** (Fy = 2,530 kg/cm²); perfiles ZR/Monten
@@ -117,7 +151,7 @@ tabique, estructura metálica existente, madera) y obstáculos (ventanas, bajant
 ### 4.2 Cargas por defecto ⚙️ (todas editables por tenant y por proyecto)
 | Carga | Valor por defecto |
 |---|---|
-| Lámina R-101 cal. 26 | 4.5 kg/m² |
+| Lámina R-101 cal. 26 | 4.66 kg/m² (ficha técnica del fabricante) |
 | Lambrín PVC + fijación | 4.0 kg/m² |
 | Instalaciones (luminarias, ventiladores) | 5 kg/m² |
 | Peso propio de perfiles | calculado del catálogo |
@@ -159,6 +193,13 @@ Combinaciones LRFD mínimas: `1.3CM + 1.5CV`, `1.1(CM + CVa + W)`,
    **capacidad reducida en block hueco** (recomendar anclaje químico con camisa o dado de
    concreto). Si el sustrato no da capacidad → advertencia y alternativa (poste adicional
    junto al muro).
+   **Sustratos del MVP (los que se usan en Mazatlán): block (hueco o relleno) y ladrillo
+   (tabique rojo).** Para cada uno: tipo de ancla recomendada (anclaje químico con camisa
+   de malla en block hueco; químico o expansión en ladrillo macizo), capacidades por
+   defecto ⚙️ (tensión y cortante por ancla, con factor de seguridad conservador porque no
+   se conoce la calidad del muro), distancia a bordes y juntas, y la regla "anclar a
+   castillo o cadena de concreto cuando exista". Si la capacidad no alcanza, la
+   alternativa por defecto es poner postes propios junto al muro (pérgola autoportante).
 10. **Puntos de apoyo:** el motor propone posiciones de anclaje en fachada y de postes
     respetando: claros máximos, obstáculos marcados en el croquis, distancia a esquinas y
     a vanos (≥ 15 cm ⚙️), y simetría estética. El usuario puede arrastrarlos en el editor y
@@ -176,9 +217,19 @@ Precarga, como datos editables (no hardcode), al menos:
 - **PTR rectangular:** 3"x1½", 4"x2", 6"x2", 6"x3", 8"x4" en cal. 14, 11, 3/16".
 - **ZR / Monten:** 3"x1½", 4"x2", 5"x2", 6"x2" en cal. 14 y 12.
 - **Ángulos y solera:** L 2"–4" × ¼"; placa 3/8", ½".
-- **Lámina R-101 Pintro:** cal. 24, 26, 28 — ancho total y efectivo ⚙️ (≈ 1.00 m efectivo),
-  largos comerciales o a medida.
-- **Lambrín PVC exterior:** ancho y largo por pieza ⚙️ ❓ (p. ej. 16–20 cm × 2.90/5.80 m).
+- **Lámina R-101** (datos de la ficha técnica del fabricante): ancho total **107 cm**,
+  ancho efectivo **100.8 cm**, peralte 25 mm (1"), traslape lateral de 1 cresta, canal
+  antisifón. Peso por calibre (kg/m²): cal. 22 = 7.71 · 24 = 5.89 · **26 = 4.66** ·
+  28 = 3.95 · 30 = 3.31 · 32 = 2.75 (±7 %). Largos comerciales: 10' (3.05 m), 12' (3.66),
+  14' (4.27), 16' (4.88), 18' (5.49), **20' (6.10 m)**; a medida hasta **12.20 m**.
+  Acabados: galvanizada, zintro-alum, **Pintro** (blanco estándar y otros colores).
+  Accesorios: caballete, canalón, bajante, flashing (cal. 22–28, largo 3.05 m).
+  El optimizador debe elegir el largo comercial (o a medida) que dé menos desperdicio y
+  menos traslapes de cabecera.
+- **Lambrín / panel PVC:** dos productos distintos (precios distintos en el mercado):
+  (a) **panel PVC liso imitación madera** y (b) **lambrín PVC para interior imitación
+  madera**, más el lambrín/deck exterior del catálogo del proveedor. Ancho útil, largo,
+  peso, perfiles de remate y fijación ⚙️ ❓ (datos pendientes del catálogo del proveedor).
 
 Para cada perfil: dimensiones, espesor, peso kg/m, área, Ix, Iy, Sx, Sy, rx, ry, perímetro
 exterior (para pintura), **longitud comercial** (6.10 m ⚙️, 12.20 m opcional) y Fy.
@@ -191,7 +242,7 @@ validan contra tablas del fabricante (dejar campo para sobreescribir con valores
 
 | Concepto | Regla de cálculo por defecto |
 |---|---|
-| **Electrodo E6013 1/8"** | kg = longitud total de soldadura (m) × kg depositado/m según tamaño de filete (3/16" ≈ 0.11 kg/m) ÷ eficiencia de depósito (0.60) × (1 + desperdicio 10 %). Convertir a piezas (≈ 30 varillas/kg) y a cajas/kg de venta. |
+| **Electrodo E6011 3/32"** (el que compra el mercado local; E6013 como alternativa) | kg = longitud total de soldadura (m) × kg depositado/m según tamaño de filete (1/8" ≈ 0.06 kg/m ⚙️ para lámina delgada cal. 14–18) ÷ eficiencia de depósito (0.55) × (1 + desperdicio 10 %). Se vende **por kg**. Referencia de calibración: una pérgola de ≈ 9 × 4 m consumió **2 kg**; validar la fórmula contra ese dato. |
 | **Primario anticorrosivo negro** | Área = Σ (perímetro del perfil × longitud) + placas (2 caras) → litros = área × manos (2) ÷ rendimiento (9 m²/L) × 1.15 desperdicio. Redondear a presentaciones (1 L, 4 L, 19 L). Incluir thinner (≈ 15–20 % del volumen). |
 | **Esmalte de acabado** (opcional) | Igual que primario, color seleccionable. |
 | **Sellador entre láminas** | Metros = nº de traslapes laterales × largo de lámina + traslapes de cabecera + tapajuntas contra fachada. Cartuchos de 300 ml rinden ≈ 6 m lineales (cordón 6 mm) ⚙️; alternativa cinta butílica por rollo. |
@@ -245,7 +296,31 @@ validan contra tablas del fabricante (dejar campo para sobreescribir con valores
 - `audit_log`
 
 ### 7.2 Importación de listas de precios
-1. Subir PDF (o Excel/CSV) del proveedor.
+Tipos de documento a soportar desde el día 1: **cotización/presupuesto del proveedor**,
+**factura CFDI 4.0** (PDF y, mejor aún, **XML**: es estructurado y no necesita IA) y lista
+de precios. La fecha del documento es la fecha de vigencia del precio.
+
+**Formato real observado (proveedor de acero de Mazatlán), útil para el parser y los
+fixtures de prueba:**
+```
+Cant. | Uni. | Descripción                                           | P. Unit.  | Importe
+5     | PZA  | Ptr 2 x 6" C14 (B35)                                  | 1,010.28  | 5,051.40
+11    | PZA  | ZR300 Tubular 3 x 1 1/2 C18 Galv Verde (13.70)        |   497.86  | 5,476.46
+1     | PZA  | Ptr 4" C14 (AZ36)*                                    | 1,039.14  | 1,039.14
+2     | KGS  | Soldadura 6011 3/32                                   |    84.78  |   169.56
+1     | PZA  | Lam R101 PINTRO 20Pies 6.1Mts C26 (28.98)             | 1,161.47  | 1,161.47
+```
+- Los precios vienen **sin IVA** y el IVA (16 %) se desglosa al final.
+- El número entre paréntesis es el **peso en kg por pieza** (a veces con un prefijo de letras
+  que es código interno: `B35` = 35 kg, `AZ36` = 36 kg). Guárdalo: sirve para validar el
+  catálogo (kg/m = peso ÷ 6.1) y para comparar **precio por kg** entre proveedores.
+- Hay claves internas del proveedor (`N17`, `Z43`, `LRM`…) y claves SAT en la factura:
+  guárdalas en `supplier_products` para que el emparejamiento sea automático la próxima vez.
+- Normaliza las descripciones: `Ptr 2 x 6" C14` = `PTR 6"x2" cal. 14`; `Ptr 4"` = `PTR 4"x4"`;
+  `ZR300`/`R300`/`PR300` = tubular galvanizado 3"x1½".
+
+Flujo:
+1. Subir PDF, XML CFDI, Excel o CSV del proveedor.
 2. Extraer texto/tablas (pdf.js / pdfplumber en un worker). Si es escaneado → OCR.
 3. Estructurar con LLM a `{clave, descripcion, unidad, precio}`.
 4. **Pantalla de conciliación:** emparejar cada renglón con un `material` existente
@@ -254,7 +329,45 @@ validan contra tablas del fabricante (dejar campo para sobreescribir con valores
 5. Publicar → crea registros en `price_history`.
 - Edición manual de precios en tabla tipo hoja de cálculo, también con historial.
 
-### 7.3 Consultas
+### 7.3 Historial inicial (seed real)
+Carga estos precios (MXN, **sin IVA**, proveedor de acero de Mazatlán) como historial de
+ejemplo. La variación de ~20 % en 4 meses demuestra por qué el sistema debe guardar el
+historial y alertar cambios:
+
+| Material | Peso/pza | 15–17 ago 2026 | 14 dic 2026 | Variación |
+|---|---|---|---|---|
+| PTR 6"x2" cal. 14 × 6.10 m | 35 kg | $829.15 | $1,010.28 | +21.8 % |
+| ZR300 tubular 3"x1½" cal. 18 galv. × 6.10 m | 13.70 kg | $420.66 | $497.86 | +18.4 % |
+| PTR 4"x4" cal. 14 × 6.10 m | 36 kg | $852.84 | $1,039.14 | +21.8 % |
+| Soldadura 6011 3/32" (kg) | — | $85.95 | $84.78 | −1.4 % |
+| PTR 6"x4" cal. 11 × 6.10 m | 72 kg | $1,767.78 | — | — |
+| PR300 tubular 3"x1½" cal. 18 (rojo) | 13.7 kg | $411.21 | — | — |
+| PR400 tubular 4"x1½" cal. 18 (rojo) | 16.9 kg | $516.47 | — | — |
+| PTR 4"x1½" cal. 14 | 24.6 kg | $588.86 | — | — |
+| Lámina R-101 galv. cal. 26 — 10' / 12' / 14' / 16' / 18' / 20' | 13.5–27 kg | $424.96 / 509.95 / 594.95 / 679.94 / 764.93 / 849.92 | — | — |
+| Lámina R-101 **Pintro blanca** cal. 26 — 20' (6.10 m) | 28.98 kg | — | $1,161.47 | — |
+
+### 7.4 Precios de referencia del mercado (benchmark)
+Para validar que el total del cotizador sea razonable, carga como dato de referencia
+(anónimo, sin nombres de instaladores) estas 4 cotizaciones de enero de 2026 para
+pérgolas de ≈ 9.20 × 3.7–4.1 m en Mazatlán (precios **sin IVA**, incluyen material, mano de
+obra, pintura e instalación):
+
+| Ref. | Estructura | Cubierta / plafón | Extras | Precio |
+|---|---|---|---|---|
+| A | PTR 4"x1½" c14 + PTR 3"x1½" c18 | Lámina galv. | — | $53,800 |
+| B | PTR 4"x4" + relleno 3"x1½", postes 4"x4" | R-101 galv. + panel PVC madera | Prep. eléctrica, canaleta | $75,000 |
+| C | Marco PTR 6"x2", largueros 4"x1½" c18 zintro, postes 4" c14, placas + epóxico | Lámina galv. c26 + panel PVC madera / lambrín | 6 lámparas | $77,500 / $89,500 (con lambrín) |
+| D | PTR 6"x4" c11 + 6"x2" c14, R300 3"x1½" c18 galv., postes 4"x4" c14, escuadras ¼" | Lámina c26 blanca pintada + panel PVC liso / lambrín PVC interior | Canaleta con bajante, eléctrica, 2 abanicos | $105,600–109,900 / $113,100–118,600 |
+
+Rango de mercado: **≈ $1,450 – $3,200 MXN/m² sin IVA**. Muestra al instalador dónde cae su
+cotización dentro de este rango.
+Condiciones comerciales habituales que la plantilla de cotización debe permitir: anticipo
+**50 % o 70 %**, resto contra entrega; entrega en 15–30 días hábiles; precios + IVA si
+requiere factura; exclusiones de garantía (huracanes, vientos fuertes, falta de
+mantenimiento, mal uso). Precios de extras como referencia: abanico ≈ $3,500 c/u.
+
+### 7.5 Consultas
 - Precio de un material en una fecha dada; gráfica de evolución por material/proveedor.
 - Comparativo entre proveedores (más barato vigente).
 - "Re-cotizar" un proyecto antiguo con precios actuales y mostrar la diferencia.
@@ -265,6 +378,8 @@ validan contra tablas del fabricante (dejar campo para sobreescribir con valores
 ## 8. Mano de obra, indirectos y utilidad
 
 Configurable por tenant (y sobreescribible por proyecto):
+- ❓ El esquema de pago de mano de obra del instalador está pendiente de confirmar:
+  implementa los dos modos de abajo y deja ambos configurables.
 - Modo A: **por cuadrilla-día** (oficial soldador, ayudante, pintor) × rendimientos
   (m² de pérgola por día ⚙️, kg de acero por día ⚙️, m² de lambrín por día ⚙️,
   m² de lámina por día ⚙️).
@@ -323,7 +438,7 @@ subtotal, IVA, total, condiciones (anticipo %, tiempo de entrega, vigencia de la
 5. **Fase 5 – Documentos:** PDFs cliente/instalador, planos SVG/PDF/DXF.
 6. **Fase 6 – IA y extras:** importación de PDFs de proveedores con conciliación, lectura de
    croquis con IA, composición sobre foto, enlace de aceptación del cliente.
-7. **Fase 7 – SaaS:** planes/suscripción (Stripe o Mercado Pago), onboarding, límites por plan.
+7. **Fase 7 – SaaS:** planes/suscripción cobrados con **Mercado Pago** (suscripciones / preapproval, webhooks de pago), onboarding, límites por plan.
 
 ---
 
@@ -344,18 +459,23 @@ subtotal, IVA, total, condiciones (anticipo %, tiempo de entrega, vigencia de la
 
 ## 13. Datos iniciales (seed)
 
-Carga esta lista de materiales típica (completa/ajusta con la lista del cliente ❓):
+Carga esta lista de materiales típica, todos en barras de **6.10 m** salvo que se indique
+otra cosa (precios en la sección 7.3):
 
-- PTR 6"x2" cal. 14 (viga frontal / viga de fachada)
+- PTR 6"x2" cal. 14 (marco, viga frontal, viga de fachada)
+- PTR 6"x4" cal. 11 (viga frontal para claros largos)
 - PTR 4"x4" cal. 14 (postes)
-- PTR 4"x2" cal. 14 (largueros)
-- ZR 3"x1½" cal. 14 (travesaños/correas)
+- PTR 4"x1½" cal. 14 (largueros alternativos)
+- ZR300 / PR300 tubular 3"x1½" cal. 18 galvanizado (travesaños/largueros)
+- PR400 tubular 4"x1½" cal. 18 (largueros)
 - Placa A36 3/8" para placas base (25×25 cm)
 - Ángulo / placa L A36 ¼" para apoyos en fachada
 - Ancla de expansión ½"×4" y anclaje químico + varilla roscada ½"
-- Lámina R-101 Pintro cal. 26 (color a elegir)
-- Lambrín PVC exterior imitación madera + remates
-- Electrodo E6013 1/8"
+- Lámina R-101 cal. 26 galvanizada y Pintro blanca, largos 10' a 20'
+- Panel PVC liso imitación madera, lambrín PVC interior imitación madera y lambrín/deck
+  exterior + remates (medidas ❓ del catálogo del proveedor)
+- Canalón y bajante (opcionales, a petición del cliente): plástico o lámina
+- Electrodo E6011 3/32" (por kg)
 - Primario anticorrosivo negro, esmalte, thinner
 - Sellador de poliuretano / cinta butílica
 - Pija autotaladrante con neopreno #12×1" y pija punta broca #8×¾"
