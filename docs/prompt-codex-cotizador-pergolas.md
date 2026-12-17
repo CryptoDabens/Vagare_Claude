@@ -183,7 +183,7 @@ Meta de usabilidad: un levantamiento típico (fotos, croquis y medidas) se cotiz
   manual en el historial de la cotización.
 - **Luminarias y ventiladores** son conceptos de servicio del catálogo con precio
   unitario por defecto ⚙️ (configurable por instalador):
-  | Concepto | Precio por defecto | Unidad |
+  | Concepto | Precio por defecto (**sin IVA**) | Unidad |
   |---|---|---|
   | Luminaria instalada | **$300** | pieza |
   | Instalación de ventilador (preparación y colocación) | **$700** | pieza |
