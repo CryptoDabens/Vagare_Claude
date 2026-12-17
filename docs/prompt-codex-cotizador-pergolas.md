@@ -12,7 +12,8 @@ Actúa como un equipo senior (arquitecto de software full-stack + ingeniero estr
 acero ligero + diseñador de producto). Construye un **SaaS multi-tenant** para **instaladores
 de pérgolas metálicas en México** que:
 
-1. Recibe un croquis a mano alzada con cotas + fotos del área.
+1. Desde el **teléfono del instalador, durante el levantamiento**, recibe fotos del área,
+   un croquis a mano alzada (dibujado en pantalla o fotografiado), notas y medidas.
 2. Genera un modelo paramétrico de la pérgola, lo **pre-dimensiona estructuralmente** con
    perfiles comerciales mexicanos y calcula la **lista completa de materiales (BOM)**,
    consumibles y mano de obra.
@@ -110,18 +111,85 @@ tabique, estructura metálica existente, madera) y obstáculos (ventanas, bajant
 
 ---
 
-## 3. Módulo de captura del proyecto
+## 3. Cotización en campo desde el teléfono (requisito principal)
 
-1. **Alta de proyecto/cliente:** nombre, dirección, ciudad/estado (para viento), contacto.
-2. **Carga de croquis** (foto/escaneo/PDF) y **fotos del área** (varias).
-3. **Digitalización del croquis** — dos caminos:
-   - *Manual guiado (obligatorio):* formulario + editor 2D en planta donde el usuario dibuja
-     el rectángulo/polígono, marca la fachada, coloca postes y escribe las cotas.
-   - *Asistido por IA (opcional):* extrae cotas del croquis y propone la geometría; el usuario
-     confirma o corrige cada cota. Marca visualmente lo inferido vs. lo confirmado.
-4. **Validaciones:** cotas incoherentes, claros mayores a los máximos del catálogo,
-   pendiente menor al mínimo de la lámina, alturas libres < 2.20 m ⚙️, etc.
-5. Vista 3D en vivo que se actualiza al cambiar cualquier parámetro.
+**El caso de uso número uno:** el instalador está en casa del cliente haciendo el
+levantamiento y, **desde su teléfono y en ese momento**, captura todo y entrega una
+cotización. Diseña **mobile-first**: cada pantalla debe funcionar con una mano, con
+botones grandes (≥ 48 px), a pleno sol (alto contraste) y con mala señal. El escritorio
+queda para administración: precios, catálogos, configuración y reportes.
+
+### 3.1 Requisitos técnicos móviles
+- **PWA instalable** (ícono en la pantalla de inicio, pantalla completa) con Serwist o
+  similar. No hace falta app nativa en el MVP.
+- **Funciona sin conexión** durante el levantamiento: borradores, fotos y cálculo se
+  guardan en el teléfono (IndexedDB con Dexie) y se **sincronizan solos** al recuperar
+  señal. El motor de cálculo (`packages/engine`) corre **en el teléfono** con el catálogo
+  y los precios cacheados, que se actualizan en cada sincronización. Mostrar la fecha de
+  los precios usados y avisar si tienen más de N días ⚙️.
+- Cámara nativa con `<input type="file" accept="image/*" capture="environment">`.
+  Comprime las fotos en el teléfono (p. ej. lado mayor 2,000 px, JPEG 80 %) antes de
+  subirlas, para no gastar datos.
+- Guardado automático en cada paso; nunca perder lo capturado si se cierra la app o entra
+  una llamada.
+
+### 3.2 Flujo de levantamiento (asistente paso a paso, con barra de progreso)
+1. **Cliente:** nombre, teléfono (con botón para abrir WhatsApp), dirección o ubicación
+   GPS con un toque. La ciudad define el viento de diseño.
+2. **Fotos del área:** varias fotos seguidas sin salir de la cámara. Cada foto puede
+   llevar una etiqueta rápida (fachada, piso, obstáculos, acometida eléctrica) y una nota.
+3. **Croquis a mano alzada**, con dos opciones que se pueden combinar:
+   - **Dibujar en la pantalla con el dedo:** lienzo con trazo libre, rectas, texto para
+     cotas, borrador, deshacer y zoom. Se guarda como imagen y como vectores.
+   - **Foto del croquis en papel:** recorte y enderezado automático de la hoja (detección
+     de bordes), con mejora de contraste.
+4. **Notas:** texto libre y **dictado por voz** (voz a texto del teclado o Web Speech API).
+5. **Medidas:** formulario numérico grande con teclado numérico (`inputmode="decimal"`).
+   Pide largo, vuelo, altura en la fachada, altura al frente o pendiente, tipo de muro
+   (block o ladrillo) y si es adosada o libre. Al lado se dibuja un **esquema en planta
+   que se actualiza en vivo** con las cotas. La lectura de cotas con IA desde el croquis es
+   opcional y siempre la confirma el usuario.
+6. **Opciones que elige el instalador** (las únicas elecciones manuales; ver 3.3).
+7. **Resultado:** el sistema calcula y muestra el total, el precio por m², los conceptos y
+   un render 3D ligero que se puede girar con el dedo.
+8. **Ajustes rápidos:** utilidad %, descuento y mano de obra (por día o por destajo), con
+   recálculo instantáneo.
+9. **Entregar:** generar el PDF y **compartirlo por WhatsApp**, correo o un enlace público
+   con la Web Share API. También se puede guardar como borrador y terminarlo después en la
+   oficina.
+
+Meta de usabilidad: un levantamiento típico (fotos, croquis y medidas) se cotiza en
+**menos de 10 minutos** desde el teléfono.
+
+### 3.3 Qué calcula el sistema y qué elige el instalador
+| El sistema **calcula y sugiere** (automático, editable si hace falta) | El instalador **elige manualmente** |
+|---|---|
+| Perfiles y medidas: PTR, tubos, ZR, vigas, largueros, travesaños, postes, con su separación | **Lámina:** tipo (R-101), acabado (galvanizada, Pintro y color) y calibre |
+| Cantidad de barras de 6.10 m, lista de cortes y empalmes | **Acabado inferior del techo:** ninguno, panel PVC liso, lambrín interior o exterior, deck (familia y modelo/tono del catálogo) |
+| Placas base, placas L, anclas y epóxico según el muro | **Cantidad de luminarias** (y tipo, si hay varios en el catálogo) |
+| Pijas de lámina, pijas o grapas del plafón, sellador | **Cantidad de preparaciones para ventilador** |
+| Soldadura (kg) | Opcionales: canalón y bajante, color de la estructura |
+| Pintura: primario, esmalte y thinner, en litros y presentaciones | |
+| Lámina y plafón: piezas, largos y desperdicio | |
+| Mano de obra sugerida (según el modo por día o por destajo capturado) | |
+
+- La parte automática se muestra **resumida** en el teléfono (p. ej. "Estructura:
+  14 barras PTR / ZR · 2 kg soldadura · 8 L pintura") con un botón "ver detalle". El
+  instalador puede corregir cualquier cantidad sugerida; el cambio queda marcado como
+  manual en el historial de la cotización.
+- **Luminarias y preparaciones para ventilador** son conceptos del catálogo con precio
+  unitario que incluye material y mano de obra (p. ej. "Preparación para ventilador:
+  caja, cable y salida", "Luminaria tipo plafón LED instalada"). El ventilador en sí es
+  otro concepto opcional (referencia del mercado: ≈ $3,500 por abanico instalado). Se
+  dibujan en el render 3D y en el plano.
+- Si una elección manual no es compatible con la estructura (p. ej. un deck pesado),
+  el sistema recalcula y avisa.
+
+### 3.4 Validaciones
+Cotas incoherentes, claros mayores a los máximos del catálogo, pendiente menor al mínimo
+de la lámina, alturas libres < 2.20 m ⚙️, perfiles que no cumplen por viento, etc. Los
+avisos se muestran como tarjetas cortas con la acción sugerida ("agregar un poste",
+"usar PTR 6"x4" c11").
 
 ---
 
@@ -488,7 +556,7 @@ subtotal, IVA, total, condiciones (anticipo %, tiempo de entrega, vigencia de la
 2. **Fase 2 – Motor:** `packages/engine` con geometría paramétrica, cargas, revisión de
    elementos, consumibles y BOM. **Pruebas unitarias** con 3 casos de referencia calculados
    a mano (ver 12).
-3. **Fase 3 – Captura y 3D:** formulario/editor 2D, visor 3D en vivo, carga de croquis y fotos.
+3. **Fase 3 – App de campo (móvil):** PWA instalable y sin conexión, asistente de levantamiento (fotos, croquis con el dedo o foto, notas por voz, medidas), elecciones manuales y visor 3D ligero. **Probar en un teléfono Android de gama media** además del simulador.
 4. **Fase 4 – Cortes y cotización:** cutting stock, mano de obra, utilidad, snapshot de
    cotización.
 5. **Fase 5 – Documentos:** PDFs cliente/instalador, planos SVG/PDF/DXF.
@@ -508,7 +576,8 @@ subtotal, IVA, total, condiciones (anticipo %, tiempo de entrega, vigencia de la
 - Ningún número mágico en el código: todo parámetro vive en BD/config con valor por defecto
   documentado.
 - Cada cotización es reproducible (versión del motor + entradas + snapshot de precios).
-- Accesible (WCAG AA), responsivo (uso en tablet en obra), PDFs en tamaño carta.
+- Accesible (WCAG AA), **mobile-first** (teléfono en obra como pantalla principal), PDFs en tamaño carta.
+- Pruebas end-to-end con Playwright en viewport de teléfono, incluyendo el modo sin conexión y la sincronización.
 - README con instrucciones de instalación, variables de entorno y `seed` con datos demo.
 
 ---
