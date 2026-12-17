@@ -326,6 +326,11 @@ Cant. | Uni. | Descripción                                           | P. Unit.
 - Normaliza las descripciones: `Ptr 2 x 6" C14` = `PTR 6"x2" cal. 14`; `Ptr 4"` = `PTR 4"x4"`;
   `ZR300`/`R300`/`PR300` = tubular galvanizado 3"x1½".
 
+**Regla general de IVA:** cada lista de precios lleva la bandera `iva_incluido`
+(sí / no / desconocido). El sistema siempre guarda y calcula con el **precio sin IVA** y
+aplica el IVA una sola vez, al final de la cotización. Ejemplo: el proveedor de acero da
+precios sin IVA y el de lambrín, con IVA.
+
 Flujo:
 1. Subir PDF, XML CFDI, Excel o CSV del proveedor.
 2. Extraer texto/tablas (pdf.js / pdfplumber en un worker). Si es escaneado → OCR.
@@ -375,12 +380,13 @@ requiere factura; exclusiones de garantía (huracanes, vientos fuertes, falta de
 mantenimiento, mal uso). Precios de extras como referencia: abanico ≈ $3,500 c/u.
 
 ### 7.4b Catálogo y precios de lambrín/deck (seed real)
-Proveedor de lambrín (distribuidor de Chihuahua), precios en MXN por pieza. **El catálogo
-no aclara si incluyen IVA**: importa con `iva_incluido = desconocido` y pide al usuario
-confirmarlo. Los precios no incluyen merma, instalación ni envío. La hoja Excel del
+Proveedor de lambrín (distribuidor de Chihuahua), precios en MXN por pieza **con IVA
+incluido** (confirmado por el instalador): importa con `iva_incluido = true` y guarda el
+precio sin IVA calculado (÷ 1.16) para que todos los proveedores se comparen y se
+cotizen sobre la misma base. Los precios no incluyen merma, instalación ni envío. La hoja Excel del
 proveedor es un buen **fixture para el importador de Excel**.
 
-| Familia | Uso | Modelos / acabados | $/pieza | Largo | Ancho ficha | Espesor | m²/pieza | ≈ $/m² |
+| Familia | Uso | Modelos / acabados | $/pieza (con IVA) | Largo | Ancho ficha | Espesor | m²/pieza | ≈ $/m² |
 |---|---|---|---|---|---|---|---|---|
 | Lambrín exterior 4 secciones | Ext. | KJ-114, KJ-115, KJ-116, KJ-117 (-4SEC-EXT) | 550 | 2.90 m | 21.9 cm | 2.6 cm | 0.635 | 866 |
 | Lambrín exterior 4 secciones | Ext. | Mocha, Incienso, Ipe, Chestnut, Obsidiana | 670 | 3.00 m | 22 cm | 2.5 cm | 0.66 | 1,015 |
