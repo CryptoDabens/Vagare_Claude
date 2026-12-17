@@ -226,10 +226,16 @@ Precarga, como datos editables (no hardcode), al menos:
   Accesorios: caballete, canalón, bajante, flashing (cal. 22–28, largo 3.05 m).
   El optimizador debe elegir el largo comercial (o a medida) que dé menos desperdicio y
   menos traslapes de cabecera.
-- **Lambrín / panel PVC:** dos productos distintos (precios distintos en el mercado):
-  (a) **panel PVC liso imitación madera** y (b) **lambrín PVC para interior imitación
-  madera**, más el lambrín/deck exterior del catálogo del proveedor. Ancho útil, largo,
-  peso, perfiles de remate y fijación ⚙️ ❓ (datos pendientes del catálogo del proveedor).
+- **Lambrín / panel PVC y deck:** catálogo con **familias** de producto. Cada familia tiene
+  varios **modelos/acabados** (tonos de madera) con la misma geometría y precio; el usuario
+  elige familia y modelo, y el render 3D usa la textura del acabado. Campos por familia:
+  uso (interior/exterior), largo, ancho de ficha, **ancho útil/visible** (el que cubre área;
+  el de ficha incluye la parte oculta de la unión), espesor, m²/pieza, sistema de fijación
+  (grapa, pija) y esquineros/remates compatibles. Si el ancho útil no está capturado, usar
+  el ancho de ficha y marcarlo como **estimación** en la memoria de cálculo.
+  **Regla por defecto:** en pérgolas exteriores (sol, lluvia y salitre de Mazatlán)
+  recomendar **lambrín exterior o deck**. Si el usuario elige lambrín de interior, mostrar
+  advertencia de durabilidad a la intemperie (UV y humedad) y dejarlo pasar.
 
 Para cada perfil: dimensiones, espesor, peso kg/m, área, Ix, Iy, Sx, Sy, rx, ry, perímetro
 exterior (para pintura), **longitud comercial** (6.10 m ⚙️, 12.20 m opcional) y Fy.
@@ -247,8 +253,9 @@ validan contra tablas del fabricante (dejar campo para sobreescribir con valores
 | **Esmalte de acabado** (opcional) | Igual que primario, color seleccionable. |
 | **Sellador entre láminas** | Metros = nº de traslapes laterales × largo de lámina + traslapes de cabecera + tapajuntas contra fachada. Cartuchos de 300 ml rinden ≈ 6 m lineales (cordón 6 mm) ⚙️; alternativa cinta butílica por rollo. |
 | **Pijas para lámina** | Autotaladrante #12/#14 × 1" (o 1½" en ZR) con arandela de neopreno. Por cada correa: 1 pija cada 2 valles ⚙️ (≈ 5 por lámina por correa) + costura de traslape a cada 50 cm ⚙️. +5 % desperdicio. |
-| **Pijas para lambrín PVC** | Pija punta broca #8 × ½"–¾" cada 40 cm ⚙️ en cada apoyo del panel; nº de apoyos = según separación de correas/bastidor. |
-| **Lambrín PVC** | Área de plafón ÷ (ancho útil × largo) con optimización de cortes (sección 6); + perfiles de remate/esquinero perimetrales (m lineales ÷ largo por pieza). |
+| **Fijación del lambrín** | Según la familia: **grapas** (lambrín interior y deck: 1 grapa por pieza en cada apoyo ⚙️) + pija punta broca #8 × ½"–¾" por grapa, o pija directa cada 40 cm ⚙️. Nº de apoyos = según separación de correas/bastidor (máx. 40–60 cm ⚙️ para que el plafón no se pandee). |
+| **Lambrín / deck** | Área de plafón ÷ (ancho útil × largo de pieza) con optimización de cortes (sección 6) + merma ⚙️ 5–10 %; + esquineros/remates perimetrales (m lineales ÷ largo por pieza). |
+| **Silicón / adhesivo** | Para remates y esquineros: cartuchos según m lineales ⚙️. |
 | **Anclas** | Por placa base y placa L según cálculo (expansión tipo cuña o anclaje químico + varilla roscada, tuercas, rondanas). Cartuchos de epóxico según nº de barrenos y volumen por barreno. |
 | **Discos de corte / desbaste, brocas** | Tasa por nº de cortes y nº de barrenos ⚙️. |
 | **Concreto para dados** (si aplica) | m³ por dado ⚙️. |
@@ -367,6 +374,39 @@ Condiciones comerciales habituales que la plantilla de cotización debe permitir
 requiere factura; exclusiones de garantía (huracanes, vientos fuertes, falta de
 mantenimiento, mal uso). Precios de extras como referencia: abanico ≈ $3,500 c/u.
 
+### 7.4b Catálogo y precios de lambrín/deck (seed real)
+Proveedor de lambrín (distribuidor de Chihuahua), precios en MXN por pieza. **El catálogo
+no aclara si incluyen IVA**: importa con `iva_incluido = desconocido` y pide al usuario
+confirmarlo. Los precios no incluyen merma, instalación ni envío. La hoja Excel del
+proveedor es un buen **fixture para el importador de Excel**.
+
+| Familia | Uso | Modelos / acabados | $/pieza | Largo | Ancho ficha | Espesor | m²/pieza | ≈ $/m² |
+|---|---|---|---|---|---|---|---|---|
+| Lambrín exterior 4 secciones | Ext. | KJ-114, KJ-115, KJ-116, KJ-117 (-4SEC-EXT) | 550 | 2.90 m | 21.9 cm | 2.6 cm | 0.635 | 866 |
+| Lambrín exterior 4 secciones | Ext. | Mocha, Incienso, Ipe, Chestnut, Obsidiana | 670 | 3.00 m | 22 cm | 2.5 cm | 0.66 | 1,015 |
+| Deck Wall Cladding | Ext. | Incienso, Obsidiana, Ipe, Teka, Antique, Mahogany, Chestnut, Mocha | 395 | 2.44 m | 17.4 cm (**15.2 visible**) | 2.1 cm | 0.371 | 1,065 |
+| Deck sólido | Ext. | Mahogany, Chestnut, Antique | 579 | 2.44 m | 14 cm | 2.2 cm | 0.342 | 1,695 |
+| Lambrín interior 3 secciones | Int. | KJ-013/014/016/018/021/025-3SEC | 275 | 2.90 m | 19.5 cm | 1.5 cm | 0.566 | 486 |
+| Lambrín interior 4 secciones | Int. | KJ-001, 013, 014, 016, 018, 020, 021, 022, 040, 047, 100, 103, P54, P55 (15.5 cm) · KJ-019, 023, 025, 043, 105, 113 (16 cm) | 149 | 2.90 m | 15.5–16 cm | 1.7–2.4 cm | 0.45–0.46 | 321–331 |
+| Lambrín interior 4 secciones FN | Int. | KJ-GOLD, P37, P54, P55 (-4SEC-FN) | 169 | 2.90 m | 16.4 cm | 2.2 cm | 0.476 | 355 |
+| Lambrín interior marmoleado | Int. | KJ-MARM-001 a 005 | 159 | 2.90 m | 15.5 cm | 1.7 cm | 0.450 | 354 |
+| Lambrín interior 6 secciones | Int. | KJ-007, 008, 011, 012 (17 cm) · KJ-013, 014, 016, 018, 021, 025 (17.3 cm) | 189 | 2.90 m | 17–17.3 cm | 1.8 cm | 0.49–0.50 | 377–383 |
+| Lambrín interior liso | Int. | LA02 a LA06 | 429 | 2.90 m | 30 cm | 3 cm | 0.87 | 493 |
+| Lambrín interior Ola | Int. | KJ-013, 014, 016, 021, 022, 025 (20 cm) · KJ-030, 102, 106 (20.4 cm) | 199 | 2.90 m | 20–20.4 cm | 1.2 cm | 0.58–0.59 | 336–343 |
+
+Accesorios:
+| Accesorio | Modelos | $/pieza | Largo | Ancho |
+|---|---|---|---|---|
+| Esquinero lambrín exterior | ESQ-10 a ESQ-13-EXT | 245 | 2.90 m | 5 cm |
+| Esquinero Wall Cladding | Ipe, Mahogany, Obsidiana, Teka, Incienso | 295 | 3.00 m | 5 cm |
+| Esquinero lambrín interior | ESQ-01 a 09, 16, 18, 19, 20, 22; KJ-013, 014, 040, 047 | 125 | 2.90 m | 2.5 cm |
+| Grapa para lambrín interior | — | 5 | — | — |
+| Grapa de sujeción para deck | — | 2 | — | — |
+| Pistola de silicón (herramienta) | — | 170 | — | — |
+
+Nota: el esquinero ESQ-02 del Wall Cladding aparece como "próximamente" en el catálogo;
+modela la disponibilidad de producto (activo / próximamente / descontinuado).
+
 ### 7.5 Consultas
 - Precio de un material en una fecha dada; gráfica de evolución por material/proveedor.
 - Comparativo entre proveedores (más barato vigente).
@@ -377,13 +417,23 @@ mantenimiento, mal uso). Precios de extras como referencia: abanico ≈ $3,500 c
 
 ## 8. Mano de obra, indirectos y utilidad
 
-Configurable por tenant (y sobreescribible por proyecto):
-- ❓ El esquema de pago de mano de obra del instalador está pendiente de confirmar:
-  implementa los dos modos de abajo y deja ambos configurables.
-- Modo A: **por cuadrilla-día** (oficial soldador, ayudante, pintor) × rendimientos
-  (m² de pérgola por día ⚙️, kg de acero por día ⚙️, m² de lambrín por día ⚙️,
-  m² de lámina por día ⚙️).
-- Modo B: **destajo** por concepto (precio por m², por pieza, por poste).
+La mano de obra es un **campo de captura** con un selector **"Por día" / "Por destajo"**.
+El instalador define sus valores por defecto en la configuración del tenant y puede
+cambiar de modo y de valores en cada proyecto. El sistema no impone tarifas: sólo calcula
+con lo que se captura.
+
+- **Por día:** el usuario captura la cuadrilla (puestos y nº de personas: soldador,
+  ayudante, pintor, instalador) con su **pago diario**, y los **días** por etapa
+  (fabricación en taller, pintura, montaje, cubierta, plafón). El sistema sugiere los días
+  a partir de rendimientos ⚙️ (m² por día, kg de acero por día, m² de lambrín por día,
+  m² de lámina por día) que el usuario puede corregir. Costo = Σ (personas × pago diario
+  × días).
+- **Por destajo:** el usuario captura el precio por concepto con su unidad (p. ej. $/m² de
+  estructura, $/m² de lámina, $/m² de plafón, $/poste, $/m de canalón, $/m² de pintura)
+  o un monto global. El sistema toma las cantidades del BOM y multiplica.
+- Ambos modos guardan qué valores se usaron en el snapshot de la cotización.
+- Con el tiempo, mostrar al instalador el costo real de MO por m² de sus proyectos
+  anteriores como referencia.
 - Extras: traslado/flete, renta de andamio/escalera, viáticos, días de grúa, permisos.
 - Indirectos de operación (%), **utilidad (%)**, comisión de venta (%), imprevistos (%).
 - Fórmula transparente:
@@ -472,8 +522,7 @@ otra cosa (precios en la sección 7.3):
 - Ángulo / placa L A36 ¼" para apoyos en fachada
 - Ancla de expansión ½"×4" y anclaje químico + varilla roscada ½"
 - Lámina R-101 cal. 26 galvanizada y Pintro blanca, largos 10' a 20'
-- Panel PVC liso imitación madera, lambrín PVC interior imitación madera y lambrín/deck
-  exterior + remates (medidas ❓ del catálogo del proveedor)
+- Lambrín, deck, esquineros y accesorios: catálogo del proveedor de lambrín (sección 7.4b)
 - Canalón y bajante (opcionales, a petición del cliente): plástico o lámina
 - Electrodo E6011 3/32" (por kg)
 - Primario anticorrosivo negro, esmalte, thinner
