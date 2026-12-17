@@ -152,8 +152,12 @@ queda para administración: precios, catálogos, configuración y reportes.
 6. **Opciones que elige el instalador** (las únicas elecciones manuales; ver 3.3).
 7. **Resultado:** el sistema calcula y muestra el total, el precio por m², los conceptos y
    un render 3D ligero que se puede girar con el dedo.
-8. **Ajustes rápidos:** utilidad %, descuento y mano de obra (por día o por destajo), con
-   recálculo instantáneo.
+8. **Revisión final antes de generar la cotización (pantalla obligatoria):** lista
+   editable de los conceptos con precio unitario, cantidad e importe. Aquí el instalador
+   puede **editar el precio de luminarias y de instalación de ventilador** (y cualquier
+   otro concepto de servicio), la utilidad %, el descuento y la mano de obra (por día o por
+   destajo), con recálculo instantáneo. El cambio aplica solo a esa cotización; los valores
+   por defecto se cambian en la configuración.
 9. **Entregar:** generar el PDF y **compartirlo por WhatsApp**, correo o un enlace público
    con la Web Share API. También se puede guardar como borrador y terminarlo después en la
    oficina.
@@ -177,11 +181,16 @@ Meta de usabilidad: un levantamiento típico (fotos, croquis y medidas) se cotiz
   14 barras PTR / ZR · 2 kg soldadura · 8 L pintura") con un botón "ver detalle". El
   instalador puede corregir cualquier cantidad sugerida; el cambio queda marcado como
   manual en el historial de la cotización.
-- **Luminarias y preparaciones para ventilador** son conceptos del catálogo con precio
-  unitario que incluye material y mano de obra (p. ej. "Preparación para ventilador:
-  caja, cable y salida", "Luminaria tipo plafón LED instalada"). El ventilador en sí es
-  otro concepto opcional (referencia del mercado: ≈ $3,500 por abanico instalado). Se
-  dibujan en el render 3D y en el plano.
+- **Luminarias y ventiladores** son conceptos de servicio del catálogo con precio
+  unitario por defecto ⚙️ (configurable por instalador):
+  | Concepto | Precio por defecto | Unidad |
+  |---|---|---|
+  | Luminaria instalada | **$300** | pieza |
+  | Instalación de ventilador (preparación y colocación) | **$700** | pieza |
+  El ventilador en sí no está incluido: si el instalador lo suministra, es otro concepto
+  opcional con su propio precio (referencia del mercado: ≈ $3,500 por abanico instalado).
+  Ambos precios se pueden **editar en la revisión final** (paso 8) antes de generar la
+  cotización. Se dibujan en el render 3D y en el plano.
 - Si una elección manual no es compatible con la estructura (p. ej. un deck pesado),
   el sistema recalcula y avisa.
 
@@ -331,21 +340,56 @@ validan contra tablas del fabricante (dejar campo para sobreescribir con valores
 
 ---
 
-## 6. Optimización y listas de corte
+## 6. Optimización de material, instrucciones y diagramas de corte
 
-- Problema de **corte unidimensional (cutting stock)** por perfil: piezas requeridas
-  (con tolerancia de corte/kerf 3 mm ⚙️ y cortes a inglete si aplica) sobre barras de
-  longitud comercial.
-- Algoritmo: First-Fit Decreasing como base + mejora (búsqueda local o ILP con
-  `glpk.js`/`highs-js` cuando el nº de piezas lo permita). Reportar % de aprovechamiento y
-  **sobrantes reutilizables** (≥ 50 cm ⚙️), opción de registrar inventario de retazos del
-  tenant y usarlos primero.
-- Para lámina R-101: calcular nº de hojas por ancho efectivo y largo (a medida o comercial),
-  respetando traslape de cabecera ⚙️ 20 cm si se empalma.
-- Para lambrín PVC: corte 1D por pieza, considerando sentido de colocación elegido.
-- **Salida para taller:** por cada barra: diagrama a escala con la secuencia de cortes, cota
-  de cada pieza, ángulo de corte, **etiqueta de pieza** (p. ej. `LG-03` = larguero 3) que
-  coincide con el plano y el modelo 3D, y checklist de marcado.
+Objetivo: **comprar el mínimo de barras y láminas y desperdiciar lo menos posible.** La app
+genera, para el material calculado, las instrucciones y los diagramas de corte que usan
+el taller y la obra.
+
+### 6.1 Optimización
+- Problema de **corte unidimensional (cutting stock)** por cada perfil y calibre: piezas
+  requeridas sobre barras comerciales de **6.10 m** (u otras longitudes del catálogo),
+  descontando el ancho del disco (kerf 3 mm ⚙️), la escuadra de las puntas de fábrica
+  (1 cm ⚙️) y cortes a inglete si aplica.
+- **Objetivo, en este orden:** (1) mínimo número de barras a comprar, (2) mínimo
+  desperdicio, (3) sobrantes lo más largos posible para que sirvan en otro trabajo,
+  (4) menos cortes.
+- Algoritmo: First-Fit Decreasing como solución inicial y mejora con búsqueda local;
+  cuando el tamaño lo permita, programación lineal entera (`highs-js`) con límite de
+  tiempo (p. ej. 2 s en el teléfono). Debe correr **sin conexión en el teléfono**.
+- **Empalmes inteligentes:** las piezas de más de 6.10 m (p. ej. vigas de 9 m) se dividen
+  en tramos que caigan sobre apoyos o en zonas permitidas (sección 2), eligiendo los
+  tramos que mejor aprovechen las barras.
+- **Retazos:** inventario de sobrantes del instalador (perfil, calibre, largo). El
+  optimizador usa primero los retazos que alcancen y, al terminar, propone guardar los
+  sobrantes ≥ 50 cm ⚙️ en el inventario.
+- **Lámina R-101:** número de hojas por ancho efectivo (100.8 cm), elección entre largos
+  comerciales (10'–20') o a medida, traslape de cabecera ⚙️ 20 cm si se empalma, y el
+  corte longitudinal de la última hoja si sobra ancho.
+- **Lambrín / deck:** corte por pieza según el sentido de colocación, con juntas
+  escalonadas que caigan sobre apoyos, y comparación de los dos sentidos posibles para
+  elegir el que desperdicia menos.
+- Mostrar en el resumen: barras compradas, **% de aprovechamiento** por material, kg y
+  costo del desperdicio, y el ahorro frente a un cálculo simple (m lineales ÷ 6.10).
+
+### 6.2 Diagramas de corte
+- Por cada barra o lámina: dibujo a escala con la secuencia de cortes, cota de cada pieza
+  y del sobrante, ángulo de corte y **etiqueta de pieza** (p. ej. `LG-03` = larguero 3)
+  que coincide con el plano, el modelo 3D y la lista de materiales.
+- Colores por tipo de pieza; el sobrante reutilizable se distingue del desperdicio.
+- Agrupar las barras con el mismo patrón ("Patrón A × 4 barras") para que el taller corte
+  en serie.
+
+### 6.3 Instrucciones de corte y armado
+- Lista ordenada para el taller: qué perfil tomar, cuántas barras, en qué orden cortar,
+  dónde marcar (medidas acumuladas desde la punta de la barra) y cómo etiquetar cada pieza.
+- Secuencia de armado: qué piezas se sueldan entre sí, en qué orden y con qué
+  preparación (empalmes, placas, perforaciones para anclas), con referencias al plano.
+- **Vista en el teléfono para el trabajador:** una barra por pantalla, letra grande y una
+  casilla para marcar cada corte hecho. El avance se guarda y lo puede ver el
+  instalador. También en PDF imprimible (carta) para el taller.
+- Las instrucciones se generan automáticamente para cualquier cotización y quedan
+  ligadas a la versión aceptada por el cliente.
 
 ---
 
@@ -543,7 +587,7 @@ subtotal, IVA, total, condiciones (anticipo %, tiempo de entrega, vigencia de la
 2. Orden de compra por proveedor (PDF/Excel).
 3. Plano: planta, alzados, detalle de placa base, detalle de placa L en fachada, cortes, con
    cotas y etiquetas de piezas.
-4. Listas y diagramas de corte por barra.
+4. Diagramas e instrucciones de corte por barra y lámina (sección 6), optimizados para comprar el mínimo de material, con versión para el teléfono del trabajador.
 5. Instrucciones de armado paso a paso (secuencia de obra) y checklist de calidad.
 6. Memoria de cálculo simplificada.
 
